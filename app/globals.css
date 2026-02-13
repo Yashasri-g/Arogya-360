@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --background: #eef4f4;
+  --foreground: #11122e;
+  --surface: #ffffff;
+  --surface-soft: #ecfdf5;
+  --brand-indigo: #1a1638;
+  --brand-green: #0f8f57;
+  --brand-green-soft: #d2f6e7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background:
+    radial-gradient(circle at 10% 0%, #b7f4da 0%, transparent 28%),
+    radial-gradient(circle at 90% 10%, #d2d1ff 0%, transparent 24%),
+    var(--background);
+  color: var(--foreground);
+  font-family: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+.landing-page {
+  background: linear-gradient(160deg, #ffffffd9 0%, #f8fafcde 55%, #e8fff5cf 100%);
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, var(--brand-indigo), #25205a);
+  border-radius: 9999px;
+  color: #fff;
+  display: inline-flex;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.85rem 1.5rem;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 10px 26px -12px rgba(26, 22, 56, 0.9);
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 9999px;
+  color: #334155;
+  display: inline-flex;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.85rem 1.5rem;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--brand-green);
+  box-shadow: 0 10px 26px -16px rgba(15, 143, 87, 0.55);
+  transform: translateY(-2px);
+}
+
+.animated-card {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.animated-card:hover {
+  border-color: #a7f3d0;
+  box-shadow: 0 20px 35px -24px rgba(17, 18, 46, 0.48);
+  transform: translateY(-4px);
+}
+
+.reveal {
+  animation: reveal-up 560ms ease both;
+}
+
+.floaty {
+  animation: floating 4.2s ease-in-out infinite;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-card,
+  .btn-primary,
+  .btn-secondary,
+  .reveal,
+  .floaty {
+    animation: forwards !important;
+    transform: rotateX(30deg) !important;
+    transition: none !important;
+  }
+}
